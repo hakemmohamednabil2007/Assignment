@@ -1,6 +1,6 @@
-int AddNewITEM(char names[][30], int counting, int quantities[], double price[], char category[][30]);
-void UpdatingTHEitem(int quantities[], double price[], int counting );
-void ViewALLitems(char names[][30], int counting, int quantities[], double price[], char category[][30]);
+int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]);
+void UpdatingTHEitem(int quantities[], double price[], int reading );
+void ViewALLitems(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 
 
 
@@ -9,7 +9,7 @@ void ViewALLitems(char names[][30], int counting, int quantities[], double price
 int main(){
     
     int quantities [60];
-    int counting = 0;
+    int reading = 0;
     double price [90];
     char names[50][30];
     char category[20][30];
@@ -27,15 +27,15 @@ int main(){
         switch (option)
         {
         case 1:
-               AddNewItem(names, counting, quantities, price, category ); 
+               AddNewItem(names, reading, quantities, price, category ); 
 
             break;
         case 2 :
-              UpdatingTHEitem(quantities, price, counting);
+              UpdatingTHEitem(quantities, price, reading);
               
             break;
         case 3 :
-              ViewALLitems(names, counting, quantities, price, category);
+              ViewALLitems(names, reading, quantities, price, category);
 
             break;
         case 4 :
@@ -59,3 +59,24 @@ int main(){
 
     return 0;
 } 
+int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]){
+    if (reading > 50){
+        printf(" the stock is full\n");
+        return reading;
+    }
+    else{
+    printf("===============ADD AN ITEM==============\n");
+    printf("enter the name of the item :\n");
+    scanf("%29s", names[reading]);
+    printf("enter the quantity of this item\n");
+    scanf("%d", &quantities[reading]);
+    printf("enter the category of this item\n");
+    scanf("%29s", category[reading]);
+    printf("enter the price of this product\n");
+    scanf("%lf",&price[reading]);
+    printf("the item is added successfully\n");
+    reading++;
+    return reading;}
+
+
+}
