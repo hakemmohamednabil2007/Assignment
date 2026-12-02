@@ -77,6 +77,31 @@ int AddNewITEM(char names[][30], int reading, int quantities[], double price[], 
     printf("the item is added successfully\n");
     reading++;
     return reading;}
-
-
 }
+void UpdatingTHEitem(int quantities[], double price[], int reading ){
+    int num;
+    int updatedquantity;
+    double updatedprice;
+    printf("\n=================UPDATE THE ITEMS=================\n");
+    printf("enter the number of the items\n");
+    scanf("%d", &num);
+    if (num <= reading || num >0){
+        if (price > 0 && quantities > 0){
+            printf("enter the new price : \n");
+            scanf("%lf", &updatedprice);
+            printf("enter new quantity:\n");
+            scanf("%d", &updatedquantity);
+            price[num-1]= updatedprice;
+            quantities[num-1]= updatedquantity;
+            printf("uploading the new information is done successfully\n");
+        }
+        else{
+            printf("the information are invalid\n");
+        }
+    }
+    else{
+        printf("the number of the item is not acceptable\n");
+    }
+    
+
+            
