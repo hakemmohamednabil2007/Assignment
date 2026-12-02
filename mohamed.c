@@ -59,6 +59,7 @@ int main(){
 
     return 0;
 } 
+            //function of adding new item//
 int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]){
     if (reading > 50){
         printf(" the stock is full\n");
@@ -78,14 +79,15 @@ int AddNewITEM(char names[][30], int reading, int quantities[], double price[], 
     reading++;
     return reading;}
 }
-void UpdatingTHEitem(int quantities[], double price[], int reading ){
+       //function of updating the item//
+void UpdatingTHEitem(int quantities[], double price[], int reading ){ 
     int num;
     int updatedquantity;
     double updatedprice;
     printf("\n=================UPDATE THE ITEMS=================\n");
     printf("enter the number of the items\n");
     scanf("%d", &num);
-    if (num <= reading || num >0){
+    if (num <= reading && num >0){
         if (price > 0 && quantities > 0){
             printf("enter the new price : \n");
             scanf("%lf", &updatedprice);
@@ -102,6 +104,7 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     else{
         printf("the number of the item is not acceptable\n");
     }
-    
+}
+
 
             
