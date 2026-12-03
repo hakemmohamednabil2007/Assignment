@@ -1,6 +1,7 @@
+#include <stdio.h>
 int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 void UpdatingTHEitem(int quantities[], double price[], int reading );
-void ViewALLitems(char names[][30], int reading, int quantities[], double price[], char category[][30]);
+void lowstock(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 
 
 
@@ -10,9 +11,9 @@ int main(){
     
     int quantities [60];
     int reading = 0;
-    double price [90];
-    char names[50][30];
-    char category[20][30];
+    double price [60];
+    char names[60][30];
+    char category[60][30];
     int option;
     do {
         printf("\n===============THE MENU==============\n");
@@ -35,7 +36,7 @@ int main(){
               
             break;
         case 3 :
-              ViewALLitems(names, reading, quantities, price, category);
+              lowstock(names, reading, quantities, price, category);
 
             break;
         case 4 :
@@ -59,9 +60,10 @@ int main(){
 
     return 0;
 } 
-            //function of adding new item//
+   //////// // the part of the functions definitions // ////////
+              //function of adding new item//
 int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]){
-    if (reading > 50){
+    if (reading > 60){
         printf(" the stock is full\n");
         return reading;
     }
@@ -79,7 +81,7 @@ int AddNewITEM(char names[][30], int reading, int quantities[], double price[], 
     reading++;
     return reading;}
 }
-       //function of updating the item//
+          //function of updating the item//
 void UpdatingTHEitem(int quantities[], double price[], int reading ){ 
     int num;
     int updatedquantity;
@@ -105,6 +107,26 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
         printf("the number of the item is not acceptable\n");
     }
 }
+           // function of viewing the items//
+ void lowstock(char names[][30], int reading, int quantities[], double price[], char category[][30]){
+    int found = 0;
+    printf("\n=================VIEW ALL THE ITEMS=================\n");
+    printf("\n--------------------------------------------------------------------------------------\n");
+    printf("%-5s %-13s %-13s %8s %11s \n", "NUM","ITEM", "CATEGORY", "PRICE(£)", "QUANTITY");
+    printf("\n--------------------------------------------------------------------------------------\n");
+
+    for (int j = 0; j < reading; j++){
+        if (quantities[j]< 5){
+            printf("%-4d %-12s %-12s %8.2f£ %10d \n", j+1, names[j], category[j], price[j], quantities[j]);
+            found = 1;
+        }   
+    }
+    if (found == 0){
+        printf("no low stock items found\n");
+    }
+    printf("\n--------------------------------------------------------------------------------------\n");
+
+ }
 
 
             
