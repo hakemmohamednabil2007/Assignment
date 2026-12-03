@@ -77,6 +77,10 @@ int AddNewITEM(char names[][30], int reading, int quantities[], double price[], 
     scanf("%29s", category[reading]);
     printf("enter the price of this product\n");
     scanf("%lf",&price[reading]);
+    if (price[reading] <= 0 || quantities[reading] <= 0){
+        printf("the information are invalid\n");
+        return reading;
+    }
     printf("the item is added successfully\n");
     reading++;
     return reading;}
@@ -90,7 +94,7 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     printf("enter the number of the items\n");
     scanf("%d", &num);
     if (num <= reading && num >0){
-        if (price > 0 && quantities > 0){
+        if (price[num-1] > 0 && quantities[num-1] > 0){
             printf("enter the new price : \n");
             scanf("%lf", &updatedprice);
             printf("enter new quantity:\n");
@@ -107,10 +111,10 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
         printf("the number of the item is not acceptable\n");
     }
 }
-           // function of viewing the items//
+           // function of low stock items//
  void lowstock(char names[][30], int reading, int quantities[], double price[], char category[][30]){
     int found = 0;
-    printf("\n=================VIEW ALL THE ITEMS=================\n");
+    printf("\n=================LOW STOCK ITEMS=================\n");
     printf("\n--------------------------------------------------------------------------------------\n");
     printf("%-5s %-13s %-13s %8s %11s \n", "NUM","ITEM", "CATEGORY", "PRICE(£)", "QUANTITY");
     printf("\n--------------------------------------------------------------------------------------\n");
