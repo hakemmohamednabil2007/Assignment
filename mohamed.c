@@ -2,6 +2,7 @@
 int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 void UpdatingTHEitem(int quantities[], double price[], int reading );
 void lowstock(char names[][30], int reading, int quantities[], double price[], char category[][30]);
+void viewALLitems(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 
 
 
@@ -40,6 +41,7 @@ int main(){
 
             break;
         case 4 :
+             viewALLitems(names, reading, quantities, price, category);
 
             break;
         case 5 :
@@ -121,7 +123,7 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
 
     for (int j = 0; j < reading; j++){
         if (quantities[j]< 5){
-            printf("%-4d %-12s %-12s %8.2f£ %10d \n", j+1, names[j], category[j], price[j], quantities[j]);
+            printf("%-5d %-13s %-13s %8.2f£ %11d \n", j+1, names[j], category[j], price[j], quantities[j]);
             found = 1;
         }   
     }
@@ -130,6 +132,18 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     }
     printf("\n--------------------------------------------------------------------------------------\n");
 
+ }
+       // function of viewing all the items//
+ void viewALLitems(char names[][30], int reading, int quantities[], double price[], char category[][30]){
+    printf("\n=================ALL ITEMS================\n");
+    printf("\n--------------------------------------------------------------------------------------\n");
+    printf("%-5s %-13s %-13s %8s %11s \n", "NUM","ITEM", "CATEGORY", "PRICE(£)", "QUANTITY");
+    printf("\n--------------------------------------------------------------------------------------\n");
+    for(int j = 0; j < reading; j++){
+        printf("%-5d %-13s %-13s %8.2f£ %11d \n", j+1, names[j], category[j], price[j], quantities[j]);
+
+    }
+    printf("\n--------------------------------------------------------------------------------------\n");
  }
 
 
