@@ -1,9 +1,13 @@
 #include <stdio.h>
+#include <string.h>
+#include <_types.h>
+     // the part of the  function prototyes  //
 int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 void UpdatingTHEitem(int quantities[], double price[], int reading );
 void lowstock(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 void viewALLitems(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 void stockSummary(char names[][30], int quantities[], double price[], int reading);
+int deleteItem(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 
 
 
@@ -22,16 +26,19 @@ int main(){
         printf("===============THE MENU==============\n");
         printf("1\t ADD AN ITEM\n");
         printf("2\t UPDATE THE ITEM\n");
-        printf("3\t VIEW ALL THE ITEMS\n");
-        printf("4\t LOW-STOCK SUMMARY\n");
+        printf("3\t LOW-STOCK SUMMARYVIEW\n");
+        printf("4\t VIEW ALL THE ITEMS\n");
         printf("5\t SUMMARAY OF THE STOCK\n");
-        printf("6\t EXIT\n");
+        printf("6\t DELETE AN ITEM\n");
+        printf("7\t EXIT\n");
         printf("\n===============MO GAMES STORE==========\n");
+        printf(" enter the required option\n");
+        scanf("%d", &option);
 
         switch (option)
         {
         case 1:
-               AddNewItem(names, reading, quantities, price, category ); 
+               reading = AddNewITEM(names, reading, quantities, price, category ); 
 
             break;
         case 2 :
@@ -51,14 +58,18 @@ int main(){
 
             break;
         case 6 :
+                reading= deleteItem(names, reading, quantities, price, category);
 
-            break;
+        case 7 :
+               break; 
+               
         default:
+        printf(" invalid number try again \n");
 
             break;
         }
 
-    }while (option != 6);
+    }while (option != 7);
     printf("good bye\n");
     
     
@@ -156,14 +167,14 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     double itemvalue = 0;
     printf("\n=================STOCK SUMMARY=================\n");
     printf("\n--------------------------------------------------------------------------------------\n");
-    printf("%-5s %-13s %-13s %8s %11s \n", "NUM","ITEM", "VALUE(£)", "PRICE(£)", "QUANTITY");
+    printf("%-5s %-13s %-13s %8s %12s \n", "NUM","ITEM", "VALUE(£)", "PRICE(£)", "QUANTITY");
     printf("\n--------------------------------------------------------------------------------------\n");
  
     for(int j = 0; j < reading; j++){
         itemvalue = quantities[j] * price [j];
         stockValue = stockValue + ((quantities[j] * price[j]));
         allItemsReading++;
-        printf("%-5d %-13s %-13.2f£ %8.2f£ %11d \n", j+1, names[j], stockValue, price[j], quantities[j]);
+        printf("%-5d %-13s %-13.2f£ %8.2f %11d \n", j+1, names[j], itemvalue, price[j], quantities[j]);
         if ( quantities[j] < 5 ){
             lowStockReading++;
         }
@@ -173,11 +184,33 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     printf("the low stock items in the shop \n:%d\n", lowStockReading);
     printf("the number of available items : %d\n",allItemsReading);
     printf("the total of all values is %.2f£\n", stockValue); 
- 
-
-    
-
  }
+            // delete item function //
+    int deleteItem(char names[][30], int reading, int quantities[], double price[], char category[][30]){
+    int num;
+    printf("===============DELETE AN ITEM==============\n"); 
+    printf("enter the number of the item\n");
+    scanf("%d", &num);
+    if (num <= reading && num > 0){
+        for( int j = num -1; j < reading - 1; j++){
+            strcpy(names[j], names[j + 1]);
+            strcpy ( category[j], category[j + 1]);
+            quantities[j]= quantities[j + 1];
+            price[j]= price[j + 1];
+             }
+             printf(" the item is deleted successfully!!!\n");
+            reading--;
+            return reading;
+        }
+    
+    
+    else  {    
+        printf(" invalid number\n");
+        return reading;
+
+    } 
+}
+      
  
 
 
