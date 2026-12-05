@@ -3,26 +3,28 @@ int AddNewITEM(char names[][30], int reading, int quantities[], double price[], 
 void UpdatingTHEitem(int quantities[], double price[], int reading );
 void lowstock(char names[][30], int reading, int quantities[], double price[], char category[][30]);
 void viewALLitems(char names[][30], int reading, int quantities[], double price[], char category[][30]);
+void stockSummary(char names[][30], int quantities[], double price[], int reading);
 
 
 
 
 
 int main(){
+    /// declarations///
     
-    int quantities [60];
+    int quantities[60];
     int reading = 0;
     double price [60];
     char names[60][30];
     char category[60][30];
     int option;
     do {
-        printf("\n===============THE MENU==============\n");
+        printf("===============THE MENU==============\n");
         printf("1\t ADD AN ITEM\n");
         printf("2\t UPDATE THE ITEM\n");
         printf("3\t VIEW ALL THE ITEMS\n");
         printf("4\t LOW-STOCK SUMMARY\n");
-        printf("5\t SUMMURAY OF THE STOCK\n");
+        printf("5\t SUMMARAY OF THE STOCK\n");
         printf("6\t EXIT\n");
         printf("\n===============MO GAMES STORE==========\n");
 
@@ -45,6 +47,7 @@ int main(){
 
             break;
         case 5 :
+                stockSummary( names, quantities, price, reading);
 
             break;
         case 6 :
@@ -145,6 +148,37 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     }
     printf("\n--------------------------------------------------------------------------------------\n");
  }
+        // function of  stock summary//
+ void stockSummary(char names[][30],int quantities[], double price[], int reading){
+    double stockValue = 0;
+    int lowStockReading = 0;
+    int allItemsReading = 0;
+    double itemvalue = 0;
+    printf("\n=================STOCK SUMMARY=================\n");
+    printf("\n--------------------------------------------------------------------------------------\n");
+    printf("%-5s %-13s %-13s %8s %11s \n", "NUM","ITEM", "VALUE(£)", "PRICE(£)", "QUANTITY");
+    printf("\n--------------------------------------------------------------------------------------\n");
+ 
+    for(int j = 0; j < reading; j++){
+        itemvalue = quantities[j] * price [j];
+        stockValue = stockValue + ((quantities[j] * price[j]));
+        allItemsReading++;
+        printf("%-5d %-13s %-13.2f£ %8.2f£ %11d \n", j+1, names[j], stockValue, price[j], quantities[j]);
+        if ( quantities[j] < 5 ){
+            lowStockReading++;
+        }
+    } 
+    printf("\n--------------------------------------------------------------------------------------\n");
+    printf("THE CALCULATIONS :\n");
+    printf("the low stock items in the shop \n:%d\n", lowStockReading);
+    printf("the number of available items : %d\n",allItemsReading);
+    printf("the total of all values is %.2f£\n", stockValue); 
+ 
+
+    
+
+ }
+ 
 
 
-            
+          
