@@ -131,9 +131,9 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
  void lowstock(char names[][30], int reading, int quantities[], double price[], char category[][30]){
     int found = 0;
     printf("\n=================LOW STOCK ITEMS=================\n");
-    printf("\n--------------------------------------------------------------------------------------\n");
+    printf("\n---------------------------------------------------------------------------\n");
     printf("%-5s %-13s %-13s %8s %11s \n", "NUM","ITEM", "CATEGORY", "PRICE(£)", "QUANTITY");
-    printf("\n--------------------------------------------------------------------------------------\n");
+    printf("\n---------------------------------------------------------------------------\n");
 
     for (int j = 0; j < reading; j++){
         if (quantities[j]< 5){
@@ -144,7 +144,7 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     if (found == 0){
         printf("no low stock items found\n");
     }
-    printf("\n--------------------------------------------------------------------------------------\n");
+    printf("\n---------------------------------------------------------------------------\n");
 
  }
        // function of viewing all the items//
@@ -163,7 +163,7 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
  void stockSummary(char names[][30],int quantities[], double price[], int reading){
     double stockValue = 0;
     int lowStockReading = 0;
-    int allItemsReading = 0;
+   
     double itemvalue = 0;
     printf("\n=================STOCK SUMMARY=================\n");
     printf("\n--------------------------------------------------------------------------------------\n");
@@ -173,7 +173,6 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     for(int j = 0; j < reading; j++){
         itemvalue = quantities[j] * price [j];
         stockValue = stockValue + ((quantities[j] * price[j]));
-        allItemsReading++;
         printf("%-5d %-13s %-13.2f£ %8.2f %11d \n", j+1, names[j], itemvalue, price[j], quantities[j]);
         if ( quantities[j] < 5 ){
             lowStockReading++;
@@ -182,7 +181,8 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     printf("\n--------------------------------------------------------------------------------------\n");
     printf("THE CALCULATIONS :\n");
     printf("the low stock items in the shop \n:%d\n", lowStockReading);
-    printf("the number of available items : %d\n",allItemsReading);
+    printf("the number of available items : %d\n",reading);
+
     printf("the total of all values is %.2f£\n", stockValue); 
  }
             // delete item function //
