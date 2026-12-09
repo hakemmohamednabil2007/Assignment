@@ -79,7 +79,7 @@ int main(){
    //////// // the part of the functions definitions // ////////
               //function of adding new item//
 int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]){
-    if (reading > 60){
+    if (reading >=60){
         printf(" the stock is full\n");
         return reading;
     }
@@ -110,18 +110,22 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     printf("enter the number of the items\n");
     scanf("%d", &num);
     if (num <= reading && num >0){
-        if (price[num-1] > 0 && quantities[num-1] > 0){
+        
             printf("enter the new price : \n");
             scanf("%lf", &updatedprice);
             printf("enter new quantity:\n");
             scanf("%d", &updatedquantity);
-            price[num-1]= updatedprice;
-            quantities[num-1]= updatedquantity;
-            printf("uploading the new information is done successfully\n");
+            
+            if(updatedprice >0 && updatedquantity > 0){
+                quantities[num-1]= updatedquantity;
+                price[num-1]= updatedprice;
+                printf("the item's information is updated succefully\n");              
         }
-        else{
-            printf("the information are invalid\n");
+        else {
+          
+            printf("the information are not acceptable\n");
         }
+        
     }
     else{
         printf("the number of the item is not acceptable\n");
