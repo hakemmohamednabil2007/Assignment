@@ -15,6 +15,7 @@ void ClearingTheBuffer();
 
 
 
+
 int main(){
     ///the main function ////
     /// declarations///
@@ -43,7 +44,7 @@ int main(){
         
 
     }
-
+     printf(" the option is : %d\n", option);
         switch (option)
         {
         case 1:
@@ -98,7 +99,7 @@ int main(){
               //function of adding new item//
 int AddNewITEM(char names[][30], int reading, int quantities[], double price[], char category[][30]){
     
-    if (reading <= 60){
+    if (reading >= 60){
         printf(" the stock is full\n");
         return reading;
     }
@@ -107,18 +108,19 @@ int AddNewITEM(char names[][30], int reading, int quantities[], double price[], 
     printf("enter the name of the item :\n");
     scanf("%29s", names[reading]);
     
+    
     printf("enter the quantity of this item\n"); 
     while(scanf("%d", &quantities[reading])!= 1 || quantities[reading] <=0){
-        printf("your information are not accpetable please try enetr valid numerical value\n");
+        printf("your information are not acceptable please try enter valid numerical value\n");
         ClearingTheBuffer();
 
     }
-    printf("enter the category of this item\n");
+    printf("enter the category of this item (name)\n");
     scanf("%29s", category[reading]);
 
     printf("enter the price of this product\n");
     while (scanf("%lf",&price[reading]) != 1 || price[reading] <= 0){
-        printf("your information are not accpetable please try enetr valid numerical value\n");
+        printf("your information are not acceptable please try enter valid numerical value\n");
        ClearingTheBuffer();
     }
     
@@ -136,7 +138,7 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
     printf("=================UPDATE THE ITEMS=================\n");
     printf("enter the number of the items\n"); 
     while (scanf("%d",&num) != 1 ){
-        printf("your information are not accpetable please try enetr valid numerical value\n");
+        printf("your information are not acceptable please try enter valid numerical value\n");
         ClearingTheBuffer();
     }
     
@@ -145,12 +147,12 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
         
             printf("enter the new price : \n");
             while (scanf("%lf",&updatedprice ) != 1 || updatedprice <=0 ){
-        printf("your information are not accpetable please try enetr valid numerical value\n");
+        printf("your information are not acceptable please try enter valid numerical value\n");
         ClearingTheBuffer();
     }
             printf("enter new quantity:\n");
             while (scanf("%d",&updatedquantity) != 1 || updatedquantity <= 0 ){
-        printf("your information are not accpetable please try enetr valid numerical value\n");
+        printf("your information are not acceptable please try enter valid numerical value\n");
        ClearingTheBuffer();
     }
             
@@ -224,13 +226,13 @@ void UpdatingTHEitem(int quantities[], double price[], int reading ){
  }
             // delete item function //
     int deleteItem(char names[][30], int reading, int quantities[], double price[], char category[][30]){
-     
+     int saver;
     int num;
     printf("===============DELETE AN ITEM==============\n"); 
     printf("enter the number of the item\n");
    
     while (scanf("%d",&num) != 1 ){
-        printf("your information are not accpetable please try enetr valid numerical value\n");
+        printf("your information are not acceptable please try enter valid numerical value\n");
         ClearingTheBuffer();
     }
     
